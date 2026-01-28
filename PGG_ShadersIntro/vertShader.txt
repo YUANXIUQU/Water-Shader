@@ -1,0 +1,36 @@
+#version 430 core
+
+layout(location = 0) in vec2 Position;
+layout(location = 1) in vec3 NormalIn;
+layout(location = 2) in vec2 aTexCoords;
+
+uniform mat4 modelMat;
+uniform mat4 viewMat;
+uniform mat4 projMat;
+uniform vec3 cameraPos;
+uniform vec3 lightcolor;
+uniform vec3 lightPosition;
+
+out vec4 clipSpace;
+out vec2 TexCoords;
+out vec2 textureCoords;
+out vec3 toCameraVector;
+out vec3 fromLightVector;
+out vec3 lightcol;
+
+uniform vec4 plane;
+
+const float tile = 10;
+void main()
+{ 
+    vec4 WorldPos = modelMat * vec4(Position.x,0.0,Position.y, 1.0);
+    clipSpace = projMat * viewMat * WorldPos;
+    lightcol = lightcolor;
+    gl_Position = clipSpace;
+    TexCoords = aTexCoords;
+    textureCoords = vec2(Position.x/2.0+0.5,Position.y/2.0 +0.5)*tile;
+    toCameraVector = cameraPos - WorldPos.xyz;
+    fromLightVector = WorldPos.xyz - lightPosition;
+}
+
+

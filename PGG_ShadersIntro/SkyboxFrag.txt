@@ -1,0 +1,50 @@
+#version 430 core
+
+in vec3 localPos;
+  
+uniform samplerCube environmentMap;
+uniform int ToneMapping;
+
+out vec4 fragColor;
+//Tonemap
+vec3 Uncharted2Tonemap(vec3 x)
+{
+    float A = 0.15;
+    float B = 0.50;
+    float C = 0.10;
+    float D = 0.20;
+    float E = 0.02;
+    float F = 0.30;
+
+    return ((x*(A*x + C*B) + D*E) / (x*(A*x + B) + D*F)) - E/F;
+}
+
+void main()
+{
+    vec3 envColor = texture(environmentMap, localPos).rgb;
+    
+    envColor = envColor / (envColor + vec3(1.0));
+    
+    if(ToneMapping == 1)
+    {
+    //ACES Tonemapping approx
+    float a = 2.51f;
+    float b = 0.03f;
+    float c = 2.43f;
+    float d = 0.59f;
+    float e = 0.14f;
+    envColor = clamp((envColor * (a*envColor + b)) / (envColor * (c*envColor + d) + e),0.0,1.0);
+    }
+    if(ToneMapping == 2)
+    {
+    float exposure_bias = 2.0f;
+    vec3 curr = Uncharted2Tonemap(envColor*exposure_bias);
+
+    vec3 W = vec3(11.2);
+    vec3 white_scale = 1.0 / Uncharted2Tonemap(W);
+    envColor = curr * white_scale;
+    }
+
+    envColor = pow(envColor, vec3(1.0/2.2)); 
+    fragColor = vec4(envColor, 1.0);
+}
