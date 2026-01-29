@@ -160,5 +160,11 @@
     <Text Include="SkyboxVert.txt">
       <Filter>Shaders</Filter>
     </Text>
+    <Text Include="TCS.txt">
+      <Filter>Shaders</Filter>
+    </Text>
+    <Text Include="TES.txt">
+      <Filter>Shaders</Filter>
+    </Text>
   </ItemGroup>
 </Project>

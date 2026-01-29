@@ -1,11 +1,7 @@
-
 #include <iostream>
 #include <fstream>
 #include <string>
-
 #include "Scene.h"
-
-
 
 Scene::Scene() :
 	waterShader("vertShader.txt", "fragShader.txt")

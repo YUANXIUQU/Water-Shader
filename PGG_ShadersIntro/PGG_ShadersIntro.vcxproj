@@ -195,6 +195,8 @@
     <Text Include="heightmapVert.txt" />
     <Text Include="SkyboxFrag.txt" />
     <Text Include="SkyboxVert.txt" />
+    <Text Include="TCS.txt" />
+    <Text Include="TES.txt" />
     <Text Include="vertShader.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

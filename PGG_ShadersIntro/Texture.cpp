@@ -4,8 +4,8 @@
 
 void Texture::load(std::string file)
 {
-	int width, height, channels;
-	unsigned char* data = stbi_load(file.c_str(), &width, &height, &channels, 0);
+	int channels;
+	unsigned char* data = stbi_load(file.c_str(), &w, &h, &channels, 0);
 
 	if (!data)
 	{
@@ -22,7 +22,7 @@ void Texture::load(std::string file)
 	glBindTexture(GL_TEXTURE_2D, m_Texid);
 
 	glTexImage2D(GL_TEXTURE_2D, 0, format,
-		width, height, 0,
+		w, h, 0,
 		format, GL_UNSIGNED_BYTE, data);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);

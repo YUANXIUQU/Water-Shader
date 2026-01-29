@@ -14,7 +14,8 @@ private:
 	// These are for storing the Uniform locations of shader variables
 	// We need these so we can send Uniform data to them
 public:
-	Shader(const std::string v, const std::string f);
+	Shader(const std::string v, const std::string f, const std::string g = "", const std::string tcs = "",
+		const std::string tes = "");
 	bool CheckShaderCompiled(GLint shader);
 	void use();
 

@@ -3,6 +3,7 @@
 #include <SDL/SDL.h>
 #include "GLM/glm.hpp"
 #include "glew.h"
+#include "vector"
 #include "Texture.h"
 #include "Shader.h"
 class BaseTerrain
@@ -15,18 +16,19 @@ public:
 
 protected:
 	GLuint _VAO = 0;
-	GLuint _positionVBO = 0;
-	GLuint _normalVBO = 0;
-	GLuint _uvVBO = 0;
-	GLuint _EBO = 0;
+	GLuint _VBO = 0;
 
+	Texture heightMap;
 	Texture grass;
 	Texture rock;
 	Texture snow;
 
 	Shader hightmapShader;
+
 	glm::mat4 modelMat;
 
+	std::vector<float> vertices;
+	unsigned rez = 20;
 	unsigned int _numVertices;
 	unsigned int indexcount;
 };

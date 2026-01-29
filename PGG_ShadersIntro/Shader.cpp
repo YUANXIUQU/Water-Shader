@@ -1,11 +1,11 @@
 #include <fstream>
 #include "Shader.h"
 
-Shader::Shader(const std::string vert, const std::string frag) :
-	_shaderProgram(0)
+Shader::Shader(const std::string v, const std::string f, const std::string g, const std::string tcs,
+	const std::string tes)
 {
 
-	std::ifstream vertFile(vert);
+	std::ifstream vertFile(v);
 	char* vShaderText = NULL;
 
 	if (vertFile.is_open())
@@ -25,7 +25,7 @@ Shader::Shader(const std::string vert, const std::string frag) :
 		if (!vertFile.eof())
 		{
 			vertFile.close();
-			std::cerr << "WARNING: could not read vertex shader from file: " << vert << std::endl;
+			std::cerr << "WARNING: could not read vertex shader from file: " << v << std::endl;
 			return;
 		}
 
@@ -39,13 +39,13 @@ Shader::Shader(const std::string vert, const std::string frag) :
 	}
 	else
 	{
-		std::cerr << "WARNING: could not open vertex shader from file: " << vert << std::endl;
+		std::cerr << "WARNING: could not open vertex shader from file: " << v << std::endl;
 		return;
 	}
 
 
 
-	std::ifstream fragFile(frag);
+	std::ifstream fragFile(f);
 	char* fShaderText = NULL;
 
 	if (fragFile.is_open())
@@ -65,7 +65,7 @@ Shader::Shader(const std::string vert, const std::string frag) :
 		if (!fragFile.eof())
 		{
 			fragFile.close();
-			std::cerr << "WARNING: could not read fragment shader from file: " << frag << std::endl;
+			std::cerr << "WARNING: could not read fragment shader from file: " << f << std::endl;
 			return;
 		}
 
@@ -79,9 +79,98 @@ Shader::Shader(const std::string vert, const std::string frag) :
 	}
 	else
 	{
-		std::cerr << "WARNING: could not open fragment shader from file: " << frag << std::endl;
+		std::cerr << "WARNING: could not open fragment shader from file: " << f << std::endl;
 		return;
 	}
+
+
+	std::ifstream geometryFile(g);
+	char* GShaderText = NULL;
+
+	if (geometryFile.is_open())
+	{
+		// Find out how many characters are in the file
+		geometryFile.seekg(0, geometryFile.end);
+		int length = (int)geometryFile.tellg();
+		geometryFile.seekg(0, geometryFile.beg);
+
+		// Create our buffer
+		GShaderText = new char[length + 1];
+
+		// Transfer data from file to buffer
+		geometryFile.read(GShaderText, length);
+
+		// Check it reached the end of the file
+		if (!geometryFile.eof())
+		{
+			geometryFile.close();
+			std::cerr << "WARNING: could not read geometry shader from file: " << g << std::endl;
+			return;
+		}
+
+		// Find out how many characters were actually read
+		length = (int)geometryFile.gcount();
+		// Needs to be NULL-terminated
+		GShaderText[length] = 0;
+
+		geometryFile.close();
+	}
+
+	std::ifstream tcsFile(tcs);
+	char* TCSShaderText = NULL;
+
+	if (tcsFile.is_open())
+	{
+		tcsFile.seekg(0, tcsFile.end);
+		int length = (int)tcsFile.tellg();
+		tcsFile.seekg(0, tcsFile.beg);
+
+		TCSShaderText = new char[length + 1];
+		tcsFile.read(TCSShaderText, length);
+
+		if (!tcsFile.eof())
+		{
+			tcsFile.close();
+			std::cerr << "WARNING: could not read TCS shader from file: " << tcs << std::endl;
+			return;
+		}
+
+		length = (int)tcsFile.gcount();
+		TCSShaderText[length] = 0;
+		tcsFile.close();
+	}
+
+	std::ifstream tesFile(tes);
+	char* TESShaderText = NULL;
+
+	if (tesFile.is_open())
+	{
+		tesFile.seekg(0, tesFile.end);
+		int length = (int)tesFile.tellg();
+		tesFile.seekg(0, tesFile.beg);
+
+		TESShaderText = new char[length + 1];
+		tesFile.read(TESShaderText, length);
+
+		if (!tesFile.eof())
+		{
+			tesFile.close();
+			std::cerr << "WARNING: could not read TCS shader from file: " << tcs << std::endl;
+			return;
+		}
+
+		length = (int)tesFile.gcount();
+		TESShaderText[length] = 0;
+		tesFile.close();
+	}
+
+
+
+
+
+
+
+
 
 
 
@@ -105,7 +194,7 @@ Shader::Shader(const std::string vert, const std::string frag) :
 	// This links the shader to the program
 	glAttachShader(_shaderProgram, vShader);
 
-	// Same for the fragment shader
+	// fragment shader
 	GLuint fShader = glCreateShader(GL_FRAGMENT_SHADER);
 	glShaderSource(fShader, 1, &fShaderText, NULL);
 	delete[] fShaderText;
@@ -116,6 +205,54 @@ Shader::Shader(const std::string vert, const std::string frag) :
 		return;
 	}
 	glAttachShader(_shaderProgram, fShader);
+
+	// geometry shader
+	if (!g.empty())
+	{
+		GLuint gShader = glCreateShader(GL_GEOMETRY_SHADER);
+		glShaderSource(gShader, 1, &GShaderText, NULL);
+		delete[] GShaderText;
+		glCompileShader(gShader);
+		if (!CheckShaderCompiled(gShader))
+		{
+			std::cerr << "ERROR: failed to compile geometry shader" << std::endl;
+			return;
+		}
+		glAttachShader(_shaderProgram, gShader);
+	}
+
+	// tessellation control shader
+	if (!tcs.empty())
+	{
+		GLuint tcsShader = glCreateShader(GL_TESS_CONTROL_SHADER);
+		glShaderSource(tcsShader, 1, &TCSShaderText, NULL);
+		delete[] TCSShaderText;
+
+		glCompileShader(tcsShader);
+		if (!CheckShaderCompiled(tcsShader))
+		{
+			std::cerr << "ERROR: failed to compile tessellation control shader" << std::endl;
+			return;
+		}
+		glAttachShader(_shaderProgram, tcsShader);
+	}
+
+	// tessellation evaluation shader
+	if (!tes.empty())
+	{
+		GLuint tesShader = glCreateShader(GL_TESS_EVALUATION_SHADER);
+		glShaderSource(tesShader, 1, &TESShaderText, NULL);
+		delete[] TESShaderText;
+
+		glCompileShader(tesShader);
+		if (!CheckShaderCompiled(tesShader))
+		{
+			std::cerr << "ERROR: failed to compile tessellation evaluation shader" << std::endl;
+			return;
+		}
+		glAttachShader(_shaderProgram, tesShader);
+	}
+
 
 	// This makes sure the vertex and fragment shaders connect together
 	glLinkProgram(_shaderProgram);

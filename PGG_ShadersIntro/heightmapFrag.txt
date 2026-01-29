@@ -3,7 +3,8 @@
 out vec4 fragColor;
 
 in float Height;
-in vec3 Normal;
+in vec4 Normal;
+
 in vec2 TexCoord;
 uniform sampler2D grass;
 uniform sampler2D rock;
@@ -11,15 +12,14 @@ uniform sampler2D snow;
 
 void main()
 {
-    float h = (Height + 16)/32.0f;;
+    float h = (Height + 16)/64.0f;
     float slope;
-    float blendAmount;
     vec4 textureColor;
     vec4 grassColor = texture(grass, TexCoord);
     vec4 rockColor  = texture(rock, TexCoord);
     vec4 snowColor  = texture(snow, TexCoord);
     
-    vec3 n = normalize(Normal);
+    vec3 n = normalize(vec3(Normal));
     slope = 1.0 - n.y;
 
     float slopeFactor = clamp(slope / 0.2, 0.0, 1.0);
