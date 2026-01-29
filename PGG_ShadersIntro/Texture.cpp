@@ -18,6 +18,9 @@ void Texture::load(std::string file)
 		format = GL_RGB;
 	else if (channels == 4)
 		format = GL_RGBA;
+
+	std::cout << file;
+	std::cout << channels<<"\n";
 	glGenTextures(1, &m_Texid);
 	glBindTexture(GL_TEXTURE_2D, m_Texid);
 

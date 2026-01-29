@@ -5,11 +5,10 @@ uniform sampler2D heightMap;
 uniform mat4 model;
 uniform mat4 view;
 uniform mat4 projection;
-
+uniform vec4 plane;
 in vec2 TextureCoord[];
 
 out float Height;
-out vec4 Normal;
 out vec2 TexCoord;
 
 void main()
@@ -33,14 +32,17 @@ void main()
     vec4 p10 = gl_in[2].gl_Position;
     vec4 p11 = gl_in[3].gl_Position;
 
+    //learnopengl ver
     vec4 uVec = p01 - p00;
     vec4 vVec = p10 - p00;
     vec4 normal = normalize( vec4(cross(vVec.xyz, uVec.xyz), 0) );
 
-    Normal = normal;
     vec4 p0 = (p01 - p00) * u + p00;
     vec4 p1 = (p11 - p10) * u + p10;
     vec4 p = (p1 - p0) * v + p0 + normal * Height;
+
+    vec4 WorldPos = model * p;
+    gl_ClipDistance[0] = dot(WorldPos,plane);
 
     gl_Position = projection * view * model * p;
 

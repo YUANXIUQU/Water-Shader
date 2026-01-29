@@ -207,7 +207,7 @@ Shader::Shader(const std::string v, const std::string f, const std::string g, co
 	glAttachShader(_shaderProgram, fShader);
 
 	// geometry shader
-	if (!g.empty())
+	if (!g.empty() && GShaderText)
 	{
 		GLuint gShader = glCreateShader(GL_GEOMETRY_SHADER);
 		glShaderSource(gShader, 1, &GShaderText, NULL);
@@ -222,7 +222,7 @@ Shader::Shader(const std::string v, const std::string f, const std::string g, co
 	}
 
 	// tessellation control shader
-	if (!tcs.empty())
+	if (!tcs.empty() && TCSShaderText)
 	{
 		GLuint tcsShader = glCreateShader(GL_TESS_CONTROL_SHADER);
 		glShaderSource(tcsShader, 1, &TCSShaderText, NULL);
@@ -238,7 +238,7 @@ Shader::Shader(const std::string v, const std::string f, const std::string g, co
 	}
 
 	// tessellation evaluation shader
-	if (!tes.empty())
+	if (!tes.empty() && TESShaderText)
 	{
 		GLuint tesShader = glCreateShader(GL_TESS_EVALUATION_SHADER);
 		glShaderSource(tesShader, 1, &TESShaderText, NULL);
@@ -252,7 +252,6 @@ Shader::Shader(const std::string v, const std::string f, const std::string g, co
 		}
 		glAttachShader(_shaderProgram, tesShader);
 	}
-
 
 	// This makes sure the vertex and fragment shaders connect together
 	glLinkProgram(_shaderProgram);

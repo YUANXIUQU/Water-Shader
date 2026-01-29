@@ -3,29 +3,48 @@
 out vec4 fragColor;
 
 in float Height;
-in vec4 Normal;
-
 in vec2 TexCoord;
+
+uniform sampler2D heightMap;
 uniform sampler2D grass;
 uniform sampler2D rock;
 uniform sampler2D snow;
 
+const float HEIGHT_SCALE = 64.0;
+const float MIN_HEIGHT = -16.0;
+const float MAX_HEIGHT = 48.0;  
+
+vec3 calcNormal();
+
 void main()
 {
-    float h = (Height + 16)/64.0f;
-    float slope;
-    vec4 textureColor;
-    vec4 grassColor = texture(grass, TexCoord);
-    vec4 rockColor  = texture(rock, TexCoord);
-    vec4 snowColor  = texture(snow, TexCoord);
-    
-    vec3 n = normalize(vec3(Normal));
-    slope = 1.0 - n.y;
+    float hNormalized = (Height - MIN_HEIGHT) / (MAX_HEIGHT - MIN_HEIGHT);
 
-    float slopeFactor = clamp(slope / 0.2, 0.0, 1.0);
+    vec3 n = calcNormal();
+    float slope = 1.0 - n.y;
+    float slopeFactor = clamp(slope / 0.5, 0.0, 1.0);
+
+    vec2 detailedUV = TexCoord * 100.0;
+    vec4 grassColor = texture(grass, detailedUV);
+    vec4 rockColor  = texture(rock, detailedUV);
+    vec4 snowColor  = texture(snow, detailedUV);
+
     vec4 baseColor = mix(grassColor, rockColor, slopeFactor);
+    float snowFactor = clamp((hNormalized - 0.2) / 1.0, 0.0, 1.0);
 
-    float snowFactor = clamp((h - 0.2) / 1.0, 0.0, 1.0);
     fragColor = mix(baseColor, snowColor, snowFactor);
+}
 
+vec3 calcNormal()
+{
+    ivec2 offX = ivec2(1,0);
+    ivec2 offY = ivec2(0,1);
+
+    float left  = textureOffset(heightMap, TexCoord, -offX).r * HEIGHT_SCALE - 16.0;
+    float right = textureOffset(heightMap, TexCoord,  offX).r * HEIGHT_SCALE - 16.0;
+    float up    = textureOffset(heightMap, TexCoord,  offY).r * HEIGHT_SCALE - 16.0;
+    float down  = textureOffset(heightMap, TexCoord, -offY).r * HEIGHT_SCALE - 16.0;
+
+    vec3 normal = normalize(vec3(left - right, 2.0, up - down));
+    return normal;
 }

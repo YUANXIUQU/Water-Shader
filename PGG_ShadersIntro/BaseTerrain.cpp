@@ -5,10 +5,10 @@
 const unsigned int NUM_PATCH_PTS = 4;
 
 BaseTerrain::BaseTerrain() :
-    hightmapShader("heightmapVert.txt", "heightmapFrag.txt", "", "TCS.txt", "TES.txt")
+    heightmapShader("heightmapVert.txt", "heightmapFrag.txt", "", "TCS.txt", "TES.txt")
 {
 
-    modelMat = glm::mat4(1);
+    modelMat = glm::translate(glm::mat4(1.0), glm::vec3(0, -10, 0));
     _VAO = 0;
     heightMap.load("iceland.png");
     int w = heightMap.getW();
@@ -70,29 +70,33 @@ BaseTerrain::~BaseTerrain()
 
 void BaseTerrain::Draw(glm::mat4 _view, glm::mat4 _proj, glm::vec4 _plane)
 {
-    hightmapShader.use();
-
+    heightmapShader.use();
+    
     glActiveTexture(GL_TEXTURE0);
-    hightmapShader.setUniform("grass", 0);
-    glBindTexture(GL_TEXTURE_2D, grass.getId());
-
-    glActiveTexture(GL_TEXTURE1);
-    hightmapShader.setUniform("rock", 1);
-    glBindTexture(GL_TEXTURE_2D, rock.getId());
-
-    glActiveTexture(GL_TEXTURE2);
-    hightmapShader.setUniform("snow", 2);
-    glBindTexture(GL_TEXTURE_2D, snow.getId());
-
-    glActiveTexture(GL_TEXTURE3);
-    hightmapShader.setUniform("heightMap", 3);
+    heightmapShader.setUniform("heightMap", 0);
     glBindTexture(GL_TEXTURE_2D, heightMap.getId());
 
-    hightmapShader.setUniform("model", modelMat);
-    hightmapShader.setUniform("view", _view);
-    hightmapShader.setUniform("proj", _proj);
-    hightmapShader.setUniform("plane", _plane);
+    glActiveTexture(GL_TEXTURE1);
+    heightmapShader.setUniform("grass", 1);
+    glBindTexture(GL_TEXTURE_2D, grass.getId());
+
+    glActiveTexture(GL_TEXTURE2);
+    heightmapShader.setUniform("rock", 2);
+    glBindTexture(GL_TEXTURE_2D, rock.getId());
+
+    glActiveTexture(GL_TEXTURE3);
+    heightmapShader.setUniform("snow", 3);
+    glBindTexture(GL_TEXTURE_2D, snow.getId());
+
+    
+
+    heightmapShader.setUniform("model", modelMat);
+    heightmapShader.setUniform("view", _view);
+    heightmapShader.setUniform("projection", _proj);
+    heightmapShader.setUniform("plane", _plane);
+
     glBindVertexArray(_VAO);
     glDrawArrays(GL_PATCHES, 0, NUM_PATCH_PTS*rez*rez);
+
 }
 

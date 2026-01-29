@@ -23,7 +23,7 @@ protected:
 	Texture rock;
 	Texture snow;
 
-	Shader hightmapShader;
+	Shader heightmapShader;
 
 	glm::mat4 modelMat;
 
