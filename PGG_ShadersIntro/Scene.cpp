@@ -15,7 +15,7 @@ Scene::Scene() :
 
 
 	//_modelWater;
-	_modelWater = glm::scale(glm::mat4(1.0f), glm::vec3(500));
+	_modelWater = glm::scale(glm::mat4(1.0f), glm::vec3(300));
 	_modelTerrain = glm::mat4(1.0f);
 	_modelTerrain = glm::translate(_modelTerrain, glm::vec3(0, -20, 0));
 	// Set up the viewing matrix
@@ -95,6 +95,7 @@ void Scene::Draw()
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glEnable(GL_CLIP_DISTANCE0);
 	Canyon.Draw(cam.GetViewMatrix(), _projMatrix, glm::vec4(0, -1, 0, 0 + offset));
+	grass.Draw(cam.GetViewMatrix(), _projMatrix, glm::vec4(0, -1, 0, 0 + offset));
 	SunSky.Draw(cam.GetViewMatrix(), _projMatrix);
 	unbindRefractionbuffer();
 
@@ -103,6 +104,7 @@ void Scene::Draw()
 	glDisable(GL_CLIP_DISTANCE0);
 	SunSky.Draw(cam.GetViewMatrix(), _projMatrix);
 	Canyon.Draw(cam.GetViewMatrix(), _projMatrix, glm::vec4(0, -1, 0, 15000));
+	grass.Draw(cam.GetViewMatrix(), _projMatrix, glm::vec4(0, -1, 0, 15000));
 
 	waterShader.use();
 	glActiveTexture(GL_TEXTURE0);

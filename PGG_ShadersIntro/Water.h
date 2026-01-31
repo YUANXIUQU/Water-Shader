@@ -15,7 +15,7 @@ public:
 	Texture dudvMap;
 	Texture normalMap;
 	float movefactor = 0;
-	float waveSpeed = 0.1;
+	float waveSpeed = 0.05;
 protected:
 	GLuint _VAO;
 	unsigned int _numVertices;

@@ -8,6 +8,7 @@
 #include "Shader.h"
 #include "Skybox.h"
 #include "BaseTerrain.h"
+#include "Grass.h"
 #include "Camera.h"
 
 
@@ -122,6 +123,7 @@ protected:
 	Camera cam;
 	Water waterModel;
 	BaseTerrain Canyon;
+	Grass grass;
 	Skybox SunSky;
 
 	Shader waterShader;

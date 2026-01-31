@@ -9,7 +9,7 @@ public:
         float _yaw = -90, float _pitch = 0.0f)
     {
         Front = glm::vec3(0.0f, 0.0f, -1.0f);
-        moveSpeed = 50;
+        moveSpeed = 10;
         mouseSensitivity = 0.1;
         Position = position;
         WorldUp = up;

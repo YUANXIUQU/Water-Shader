@@ -22,7 +22,7 @@ void main()
 
     vec3 n = calcNormal();
     float slope = 1.0 - n.y;
-    float slopeFactor = clamp(slope / 0.5, 0.0, 1.0);
+    float slopeFactor = clamp(slope / 0.4, 0.0, 1.0);
 
     vec2 detailedUV = TexCoord * 100.0;
     vec4 grassColor = texture(grass, detailedUV);

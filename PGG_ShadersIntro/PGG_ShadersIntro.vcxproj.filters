@@ -72,6 +72,9 @@
     <ClCompile Include="Skybox.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Grass.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="glew.h">
@@ -134,6 +137,9 @@
     <ClInclude Include="BaseTerrain.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Grass.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="fragShader.txt">
@@ -164,6 +170,15 @@
       <Filter>Shaders</Filter>
     </Text>
     <Text Include="TES.txt">
+      <Filter>Shaders</Filter>
+    </Text>
+    <Text Include="grassVert.txt">
+      <Filter>Shaders</Filter>
+    </Text>
+    <Text Include="grassFrag.txt">
+      <Filter>Shaders</Filter>
+    </Text>
+    <Text Include="grassGeometry.txt">
       <Filter>Shaders</Filter>
     </Text>
   </ItemGroup>
