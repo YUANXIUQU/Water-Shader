@@ -1,9 +1,23 @@
 #version 430 core
 layout(location = 0)in vec3 aPos;
+uniform sampler2D heightMap;
+uniform float tW;
+uniform float tH;
 const float c_min_size = 0.4f;
+
+out VS_OUT
+{
+    vec2 worldTex;
+}vs_out;
 
 void main()
 {
-    gl_Position = vec4(aPos,1.0);
-    
+    vec3 pos = aPos;
+    vec2 uv;
+    uv.x = (pos.x + tW/2)/tW;
+    uv.y = (pos.z + tH/2)/tH;
+    float height = texture(heightMap,uv).r * 64.0 -16.0;
+    pos.y = height;
+    vs_out.worldTex = uv;
+    gl_Position = vec4(pos,1.0);
 }

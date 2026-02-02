@@ -8,7 +8,7 @@ BaseTerrain::BaseTerrain() :
     heightmapShader("heightmapVert.txt", "heightmapFrag.txt", "", "TCS.txt", "TES.txt")
 {
 
-    modelMat = glm::translate(glm::mat4(1.0), glm::vec3(0, -10, 0));
+    modelMat = glm::mat4(1);
     _VAO = 0;
     heightMap.load("iceland.png");
     int w = heightMap.getW();

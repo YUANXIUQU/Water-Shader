@@ -12,6 +12,6 @@ void main()
 {
     vec4 color = texture(grassTex, fs_in.textCoord);
     color.xyz = mix(color.xyz, 0.5 * color.xyz, fs_in.colorVariation);
-    if(color.a <0.05f) discard;
+    if(color.a <0.3f) discard;
     fragColor = color;
 }
